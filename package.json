@@ -2,7 +2,7 @@
   "name": "portr",
   "productName": "portr",
   "version": "1.0.0",
-  "description": "My Electron application description",
+  "description": "Portr, lokal ağınızdaki portları yönetmenize yardımcı olan bir araçtır.",
   "main": ".vite/build/main.js",
   "private": true,
   "scripts": {

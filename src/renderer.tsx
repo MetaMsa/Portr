@@ -1,7 +1,11 @@
 import { createRoot } from 'react-dom/client';
 
 const App = () => {
-    return (<h1>Hello, React 18!</h1>);
+    return (
+        <>
+            HELLO
+        </>
+    );
 }
 
 const rootElement = document.getElementById('root')!;
