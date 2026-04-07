@@ -1,4 +1,4 @@
-import { app, BrowserWindow, Menu, Tray, screen, nativeImage, Notification } from 'electron';
+import { app, BrowserWindow, Menu, Tray, screen, nativeImage, Notification, IpcMain, ipcMain } from 'electron';
 import path from 'node:path';
 import started from 'electron-squirrel-startup';
 
@@ -45,21 +45,19 @@ const toggleWindow = () => {
 
   let notified = false;
 
-  setTimeout(() => {
-    mainWindow.on('blur', () => {
-      mainWindow.hide();
+  ipcMain.on('hide-window', () => {
+    mainWindow.hide();
 
-      if (!notified) {
-        new Notification({
-          title: 'Portr',
-          body: 'Portr arka planda çalışıyor.',
-          icon: icon
-        }).show();
+    if (!notified) {
+      new Notification({
+        title: 'Portr',
+        body: 'Portr arka planda çalışıyor.',
+        icon: icon
+      }).show();
 
-        notified = true;
-      }
-    });
-  }, 100);
+      notified = true;
+    }
+  });
 
   // and load the index.html of the app.
   if (MAIN_WINDOW_VITE_DEV_SERVER_URL) {

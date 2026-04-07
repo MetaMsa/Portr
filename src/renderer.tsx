@@ -3,7 +3,9 @@ import { createRoot } from 'react-dom/client';
 const App = () => {
     return (
         <>
-            HELLO
+            <button onClick={() => window.electronAPI.hideWindow()}>
+                Hide Window
+            </button>
         </>
     );
 }
