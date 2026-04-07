@@ -5,4 +5,5 @@ import { contextBridge, ipcRenderer } from 'electron';
 
 contextBridge.exposeInMainWorld('electronAPI', {
     hideWindow: () => ipcRenderer.send('hide-window'),
+    openSettings: () => ipcRenderer.send('open-settings')
 });

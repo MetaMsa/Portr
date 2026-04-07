@@ -25,23 +25,23 @@ const toggleWindow = () => {
   // Create the browser window.
   const mainWindow = new BrowserWindow({
     width: 300,
-    height: 400,
+    height: 300,
     frame: false,
     resizable: false,
     alwaysOnTop: true,
     skipTaskbar: true,
     icon: icon,
     webPreferences: {
-      preload: path.join(__dirname, 'preload.js'),
-    },
+      preload: path.join(__dirname, 'preload.js')
+    }
   });
 
   mainWindow.setBounds({
     x: width - 320,
-    y: height - 420,
-    width: 300,
-    height: 400
+    y: height - 300,
   });
+
+  mainWindow.setOpacity(0.8);
 
   let notified = false;
 

@@ -1,12 +1,20 @@
 import { createRoot } from 'react-dom/client';
+import {createTheme, ThemeProvider} from '@mui/material/styles';
+import Main from './Main.tsx';
 
-const App = () => {
+const theme = createTheme({
+    palette: {
+        primary: {
+            main: '#000000'
+        }
+    }
+});
+
+export default function App() {
     return (
-        <>
-            <button onClick={() => window.electronAPI.hideWindow()}>
-                Hide Window
-            </button>
-        </>
+        <ThemeProvider theme={theme}>
+            <Main />
+        </ThemeProvider>
     );
 }
 
