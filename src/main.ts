@@ -1,6 +1,8 @@
 import { app, BrowserWindow, Menu, Tray, screen, nativeImage, Notification, IpcMain, ipcMain } from 'electron';
 import path from 'node:path';
 import started from 'electron-squirrel-startup';
+import { scanPorts } from './scripts/scanner';
+import { getIconAsBase64 } from './scripts/extractIcon';
 
 // Handle creating/removing shortcuts on Windows when installing/uninstalling.
 if (started) {
@@ -24,7 +26,7 @@ const toggleWindow = () => {
 
   // Create the browser window.
   const mainWindow = new BrowserWindow({
-    width: 300,
+    width: 450,
     height: 300,
     frame: false,
     resizable: false,
@@ -37,27 +39,11 @@ const toggleWindow = () => {
   });
 
   mainWindow.setBounds({
-    x: width - 320,
+    x: width - 470,
     y: height - 300,
   });
 
   mainWindow.setOpacity(0.8);
-
-  let notified = false;
-
-  ipcMain.on('hide-window', () => {
-    mainWindow.hide();
-
-    if (!notified) {
-      new Notification({
-        title: 'Portr',
-        body: 'Portr arka planda çalışıyor.',
-        icon: icon
-      }).show();
-
-      notified = true;
-    }
-  });
 
   // and load the index.html of the app.
   if (MAIN_WINDOW_VITE_DEV_SERVER_URL) {
@@ -68,6 +54,41 @@ const toggleWindow = () => {
     );
   }
 };
+
+let notified = false;
+
+ipcMain.on('hide-window', () => {
+  BrowserWindow.getAllWindows()[0]?.hide();
+
+  if (!notified) {
+    new Notification({
+      title: 'Portr',
+      body: 'Portr arka planda çalışıyor.',
+      icon: icon
+    }).show();
+
+    notified = true;
+  }
+});
+
+let icons: Record<string, string> = {};
+
+ipcMain.handle('scan-ports', async () => {
+  const ports = await scanPorts();
+
+  icons = Object.fromEntries(
+    ports.map(p => [String(p.id), p.processDirectory])
+  );
+
+  return ports;
+});
+
+ipcMain.handle('get-icon', (_event, id: string) => {
+  const path = icons[id];
+  if (!path) return null;
+
+  return getIconAsBase64(path);
+});
 
 app.setAppUserModelId('com.portr.app');
 
