@@ -1,10 +1,10 @@
-import { app, BrowserWindow, Menu, Tray, screen, nativeImage, Notification, IpcMain, ipcMain } from 'electron';
+import { app, BrowserWindow, Menu, Tray, screen, nativeImage, Notification, IpcMain, ipcMain, shell } from 'electron';
 import path from 'node:path';
 import started from 'electron-squirrel-startup';
-import { scanPorts } from './scripts/scanner';
+import { scanPorts, killProcess } from './scripts/scanner';
 import { getIconAsBase64 } from './scripts/extractIcon';
+import { exec } from 'node:child_process';
 
-// Handle creating/removing shortcuts on Windows when installing/uninstalling.
 if (started) {
   app.quit();
 }
@@ -24,7 +24,6 @@ const toggleWindow = () => {
 
   const { width, height } = screen.getPrimaryDisplay().workAreaSize;
 
-  // Create the browser window.
   const mainWindow = new BrowserWindow({
     width: 450,
     height: 300,
@@ -63,7 +62,7 @@ ipcMain.on('hide-window', () => {
   if (!notified) {
     new Notification({
       title: 'Portr',
-      body: 'Portr arka planda çalışıyor.',
+      body: 'Portr is running in the background.',
       icon: icon
     }).show();
 
@@ -71,14 +70,20 @@ ipcMain.on('hide-window', () => {
   }
 });
 
+function updateTrayTooltip() {
+  tray.setToolTip(`Portr ${Object.keys(icons).length} process`);
+}
+
 let icons: Record<string, string> = {};
 
-ipcMain.handle('scan-ports', async () => {
-  const ports = await scanPorts();
+ipcMain.handle('scan-ports', async (_event, isShowAll: boolean) => {
+  const ports = await scanPorts(isShowAll);
 
   icons = Object.fromEntries(
     ports.map(p => [String(p.id), p.processDirectory])
   );
+
+  updateTrayTooltip();
 
   return ports;
 });
@@ -90,13 +95,27 @@ ipcMain.handle('get-icon', (_event, id: string) => {
   return getIconAsBase64(path);
 });
 
+ipcMain.handle('open-link', (_event, url: string) => {
+  shell.openExternal(url);
+});
+
+ipcMain.handle('open-explorer', (_event, targetPath: string) => {
+  shell.showItemInFolder(targetPath);
+});
+
+ipcMain.handle('open-terminal', (_event, targetPath: string) => {
+  const formattedPath = targetPath.slice(-3) === "exe" ? path.dirname(targetPath) : targetPath;
+  exec(`start cmd.exe /K cd ${formattedPath}`);
+});
+
+ipcMain.handle('kill-process', (_event, pid: number) =>{
+  killProcess(pid);
+});
+
 app.setAppUserModelId('com.portr.app');
 
 let tray: Tray;
 
-// This method will be called when Electron has finished
-// initialization and is ready to create browser windows.
-// Some APIs can only be used after this event occurs.
 app.on('ready', () => {
   tray = new Tray(icon);
   const contextMenu = Menu.buildFromTemplate([
@@ -107,15 +126,11 @@ app.on('ready', () => {
     },
     { label: 'Quit', click: () => { app.quit(); } }
   ]);
-  tray.setToolTip('Portr {n} process'); //buraya açık processlerin sayısı gelecek
   tray.setContextMenu(contextMenu);
   tray.on('click', () => { toggleWindow(); });
   toggleWindow();
 });
 
-// Quit when all windows are closed, except on macOS. There, it's common
-// for applications and their menu bar to stay active until the user quits
-// explicitly with Cmd + Q.
 app.on('window-all-closed', () => {
   if (process.platform !== 'darwin') {
     app.quit();
@@ -123,12 +138,7 @@ app.on('window-all-closed', () => {
 });
 
 app.on('activate', () => {
-  // On OS X it's common to re-create a window in the app when the
-  // dock icon is clicked and there are no other windows open.
   if (BrowserWindow.getAllWindows().length === 0) {
     toggleWindow();
   }
 });
-
-// In this file you can include the rest of your app's specific main process
-// code. You can also put them in separate files and import them here.

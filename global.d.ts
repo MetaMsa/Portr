@@ -4,6 +4,10 @@ interface Window {
     getIcon: (id: string) => Promise<string>;
     hideWindow: () => void;
     openSettings: () => void;
+    openLink: (url: string) => void;
+    openExplorer: (path: string) => void;
+    openTerminal: (path: string) => void;
+    killProcess: (pid: number) => void
   }
 }
 

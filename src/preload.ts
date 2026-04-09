@@ -7,5 +7,9 @@ contextBridge.exposeInMainWorld('electronAPI', {
     hideWindow: () => ipcRenderer.send('hide-window'),
     openSettings: () => ipcRenderer.send('open-settings'),
     scanPorts: (isShowAll: boolean) => ipcRenderer.invoke('scan-ports', isShowAll),
-    getIcon: (id: string) => ipcRenderer.invoke('get-icon', id)
+    getIcon: (id: string) => ipcRenderer.invoke('get-icon', id),
+    openLink: (url: string) => ipcRenderer.invoke('open-link', url),
+    openExplorer: (path: string) => ipcRenderer.invoke('open-explorer', path),
+    openTerminal: (path: string) => ipcRenderer.invoke('open-terminal', path),
+    killProcess: (pid: number) => ipcRenderer.invoke('kill-process', pid)
 });

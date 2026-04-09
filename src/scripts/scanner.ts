@@ -77,3 +77,7 @@ export async function scanPorts(isShowAll: boolean): Promise<PortInfo[]> {
 
     return results;
 }
+
+export async function killProcess(pid: number) {
+    await run(`taskkill /PID ${pid} /F`);
+}
