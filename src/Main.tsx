@@ -4,12 +4,13 @@ import CancelIcon from '@mui/icons-material/Cancel';
 import LanguageIcon from '@mui/icons-material/Language';
 import { Box, IconButton, Typography, LinearProgress, Badge } from '@mui/material';
 import { useEffect, useState } from 'react';
+import useStorage from './hooks/useStorage';
 
 export default function Main() {
     const [ports, setPorts] = useState<PortInfo[]>([]);
     const [loading, setLoading] = useState<boolean>(false);
     const [icons, setIcons] = useState<Record<string, string>>({});
-    const [showAll, setShowAll] = useState<boolean>(false);
+    const [showAll, setShowAll] = useStorage('showAll', false);
 
     const fetchData = async () => {
         setLoading(true);
@@ -23,7 +24,9 @@ export default function Main() {
 
 
     const fetchIcons = async () => {
-        const iconPorts = ports.filter(p => p.processDirectory !== "Unknown");
+        const iconPorts = ports.filter(p => p.processDirectory !== "Unknown" && !icons[p.id]);
+
+        if(iconPorts.length === 0) return;
 
         const entries = await Promise.all(
             iconPorts.map(async (p) => {
@@ -34,7 +37,7 @@ export default function Main() {
 
         const map: Record<string, string> = Object.fromEntries(entries);
 
-        setIcons(map);
+        setIcons(prev => ({...prev, ...map}));
         setLoading(false);
     };
 
