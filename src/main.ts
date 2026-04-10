@@ -1,4 +1,4 @@
-import { app, BrowserWindow, Menu, Tray, screen, nativeImage, Notification, IpcMain, ipcMain, shell } from 'electron';
+import { app, BrowserWindow, Menu, Tray, screen, nativeImage, Notification, ipcMain, shell } from 'electron';
 import path from 'node:path';
 import started from 'electron-squirrel-startup';
 import { scanPorts, killProcess } from './scripts/scanner';
