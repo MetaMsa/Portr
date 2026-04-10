@@ -11,5 +11,9 @@ contextBridge.exposeInMainWorld('electronAPI', {
     openLink: (url: string) => ipcRenderer.invoke('open-link', url),
     openExplorer: (path: string) => ipcRenderer.invoke('open-explorer', path),
     openTerminal: (path: string) => ipcRenderer.invoke('open-terminal', path),
-    killProcess: (pid: number) => ipcRenderer.invoke('kill-process', pid)
+    killProcess: (pid: number) => ipcRenderer.invoke('kill-process', pid),
+    getStore: (key: string, defaultValue: boolean) => ipcRenderer.invoke('get-store', key, defaultValue),
+    setStore: (key: string, value: boolean) => ipcRenderer.invoke('set-store', key, value),
+    getStartUp: () => ipcRenderer.invoke('get-start-up'),
+    setStartUp: (value: boolean) => ipcRenderer.invoke('set-start-up', value),
 });

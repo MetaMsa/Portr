@@ -3,14 +3,14 @@ import TerminalIcon from '@mui/icons-material/Terminal';
 import CancelIcon from '@mui/icons-material/Cancel';
 import LanguageIcon from '@mui/icons-material/Language';
 import { Box, IconButton, Typography, LinearProgress, Badge } from '@mui/material';
-import { useEffect, useState } from 'react';
-import useStorage from './hooks/useStorage';
+import { useContext, useEffect, useState } from 'react';
+import { AppContext } from './renderer';
 
 export default function Main() {
     const [ports, setPorts] = useState<PortInfo[]>([]);
     const [loading, setLoading] = useState<boolean>(false);
     const [icons, setIcons] = useState<Record<string, string>>({});
-    const [showAll, setShowAll] = useStorage('showAll', false);
+    const { showAll, showBrowser, showTerminal, showExplorer, showKill } = useContext(AppContext)!;
 
     const fetchData = async () => {
         setLoading(true);
@@ -26,7 +26,7 @@ export default function Main() {
     const fetchIcons = async () => {
         const iconPorts = ports.filter(p => p.processDirectory !== "Unknown" && !icons[p.id]);
 
-        if(iconPorts.length === 0) return;
+        if (iconPorts.length === 0) return;
 
         const entries = await Promise.all(
             iconPorts.map(async (p) => {
@@ -37,7 +37,7 @@ export default function Main() {
 
         const map: Record<string, string> = Object.fromEntries(entries);
 
-        setIcons(prev => ({...prev, ...map}));
+        setIcons(prev => ({ ...prev, ...map }));
         setLoading(false);
     };
 
@@ -70,23 +70,24 @@ export default function Main() {
                             </Badge> : <Box component="span" sx={{ bgcolor: 'text.secondary', borderRadius: 2, padding: 1 }}>  <img src={icons[p.id] || "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAACQSURBVFhH7dcxCoAwDAVQj+TdNJQOgoggnrLqBbp3UbI4hFBsI+jwA59O/XlLhzbNH8c7Ct71Z10oEFErO4uGi1JKVeG70zhEE8IKOPbNhrAC+DQh3gCYEG8BOFUIWVIS7W4xQit5mnWZlad5J8pd6lgAuXCv3KUOAAAAAAAAAAAAAAAAeNcZPqe5dEHu+nwucOaKgmovv7oAAAAASUVORK5CYII="} alt="icon" style={{ width: 15 }} /> {formatToken(p.projectName.replace(".exe", ""))} </Box>}
                         </Box>
                         <Box component="span" sx={{ display: 'block', overflow: 'hidden' }}>
-                            <Typography>
+                            <Typography noWrap>
                                 {formatToken(p.processName)} • {formatToken(p.projectDirectory)}
                             </Typography>
                         </Box>
                     </Box>
                     <Box component="span" sx={{ display: 'flex' }}>
-                        <IconButton disabled={p.projectDirectory === "Unknown"} onClick={() => window.electronAPI.openLink(`http://localhost:${p.port}`)}><LanguageIcon /></IconButton>
-                        <IconButton disabled={p.projectDirectory === "Unknown"} onClick={() => window.electronAPI.openTerminal(p.projectDirectory)}><TerminalIcon /></IconButton>
-                        <IconButton disabled={p.projectDirectory === "Unknown"} onClick={() => window.electronAPI.openExplorer(p.projectDirectory)}><FolderIcon /></IconButton>
-                        <IconButton onClick={() => {
+                        {showBrowser && <IconButton onClick={() => window.electronAPI.openLink(`http://localhost:${p.port}`)}><LanguageIcon /></IconButton>}
+                        {showTerminal && <IconButton disabled={p.projectDirectory === "Unknown"} onClick={() => window.electronAPI.openTerminal(p.projectDirectory)}><TerminalIcon /></IconButton>}
+                        {showExplorer && <IconButton disabled={p.projectDirectory === "Unknown"} onClick={() => window.electronAPI.openExplorer(p.projectDirectory)}><FolderIcon /></IconButton>}
+                        {showKill && <IconButton onClick={() => {
                             window.electronAPI.killProcess(p.pid);
                             fetchData();
-                        }}><CancelIcon /></IconButton>
+                        }}><CancelIcon /></IconButton>}
                     </Box>
                 </Box>
             )) : <Box component={"div"}> Açık port yok </Box>
-            )}
+            )
+            }
         </>
     );
 }

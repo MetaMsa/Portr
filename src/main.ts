@@ -4,6 +4,9 @@ import started from 'electron-squirrel-startup';
 import { scanPorts, killProcess } from './scripts/scanner';
 import { getIconAsBase64 } from './scripts/extractIcon';
 import { exec } from 'node:child_process';
+import Store from "electron-store";
+
+const store = new Store() as any;
 
 if (started) {
   app.quit();
@@ -110,6 +113,24 @@ ipcMain.handle('open-terminal', (_event, targetPath: string) => {
 
 ipcMain.handle('kill-process', (_event, pid: number) =>{
   killProcess(pid);
+});
+
+ipcMain.handle('get-store', (_event, key: string, defaultValue: boolean) => {
+  return store.get(key, defaultValue);
+});
+
+ipcMain.handle('set-store', (_event, key: string, value: boolean) => {
+  store.set(key, value);
+});
+
+ipcMain.handle('get-start-up', () =>{
+  return app.getLoginItemSettings().openAtLogin;
+});
+
+ipcMain.handle('set-start-up', (_event, value: boolean) =>{
+  app.setLoginItemSettings({
+    openAtLogin: value,
+  });
 });
 
 app.setAppUserModelId('com.portr.app');

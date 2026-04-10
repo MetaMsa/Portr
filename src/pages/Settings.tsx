@@ -1,23 +1,89 @@
-import { FormGroup, FormControlLabel, Switch, Link, Box } from "@mui/material";
-import useStorage from "../hooks/useStorage";
+import { Typography, FormControlLabel, Switch, Box, FormGroup } from "@mui/material";
+import { useContext, useEffect, useState } from "react";
+import { AppContext } from "../renderer";
 
 export default function Settings() {
-    const [showAll, setShowAll] = useStorage('showAll', false);
+    const { showAll, setShowAll, showBrowser, setShowBrowser, showTerminal, setShowTerminal, showExplorer, setShowExplorer, showKill, setShowKill } = useContext(AppContext)!;
+    const [startup, setStartup] = useState<boolean>(false);
+
+    useEffect(() => {
+        (async () => {
+            const value = await window.electronAPI.getStartUp();
+            setStartup(value);
+        })();
+    }, []);
 
     return (
-        <Box sx={{ display: 'flex', flexDirection: 'column', marginX: 'auto' }}>
-            <FormGroup>
-                <FormControlLabel control={<Switch />} value={showAll} onChange={setShowAll((prev: any) => !prev)} label="Show All (System Processes)" />
+        <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+            <Typography sx={{ textAlign: 'center', marginX: 5, fontSize: 12 }}>
+                If you try to kill system processes without admin privileges, it will probably fail.
+            </Typography>
+            <FormGroup sx={{ display: 'flex', flexDirection: 'row', justifyContent: 'center' }}>
+                <FormControlLabel
+                    control={
+                        <Switch
+                            checked={showAll}
+                            onChange={(e) => setShowAll(e.target.checked)}
+                        />
+                    }
+                    label="Show all ports"
+                    labelPlacement="bottom"
+                />
+                <FormControlLabel
+                    control={
+                        <Switch
+                            checked={startup}
+                            onChange={(e) => {
+                                window.electronAPI.setStartUp(e.target.checked);
+                                setStartup(e.target.checked);
+                            }
+                            }
+                        />
+                    }
+                    label="Launch at startup"
+                    labelPlacement="bottom"
+                />
+                <FormControlLabel
+                    control={
+                        <Switch
+                            checked={showBrowser}
+                            onChange={(e) => setShowBrowser(e.target.checked)}
+                        />
+                    }
+                    label="Show browser button"
+                    labelPlacement="bottom"
+                />
+                <FormControlLabel
+                    control={
+                        <Switch
+                            checked={showTerminal}
+                            onChange={(e) => setShowTerminal(e.target.checked)}
+                        />
+                    }
+                    label="Show terminal button"
+                    labelPlacement="bottom"
+                />
+                <FormControlLabel
+                    control={
+                        <Switch
+                            checked={showExplorer}
+                            onChange={(e) => setShowExplorer(e.target.checked)}
+                        />
+                    }
+                    label="Show explorer button"
+                    labelPlacement="bottom"
+                />
+                <FormControlLabel
+                    control={
+                        <Switch
+                            checked={showKill}
+                            onChange={(e) => setShowKill(e.target.checked)}
+                        />
+                    }
+                    label="Show kill button"
+                    labelPlacement="bottom"
+                />
             </FormGroup>
-            <Link
-                href="https://google.com"
-                onClick={(e) => {
-                    e.preventDefault();
-                    window.electronAPI.openLink("https://github.com/MetaMsa");
-                }}
-            >
-                Mehmet Serhat ASLAN (@metamsa)
-            </Link>
         </Box>
     )
 }
