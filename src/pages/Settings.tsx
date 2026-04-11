@@ -90,7 +90,7 @@ export default function Settings() {
                             onChange={(e) => setAutoScan(e.target.checked)}
                         />
                     }
-                    label="Open auto-scan (Every 5 seconds)"
+                    label="Open auto-scan (Every minutes)"
                     labelPlacement="bottom"
                 />
             </FormGroup>

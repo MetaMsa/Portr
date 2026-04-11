@@ -1,3 +1,11 @@
+<p align="center">
+  <img src="./assets/icon.ico" width="128" />
+</p>
+
+<p align="center">
+  <img src="screenshot.png" width="420" />
+</p>
+
 # 🚀 Portr
 
 **Portr**, Windows işletim sistemi üzerinde yerel geliştirme (local development) süreçlerini yönetmeyi kolaylaştıran, sistem tepsisinde (system tray) çalışan modern bir port ve süreç yönetim aracıdır.

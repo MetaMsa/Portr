@@ -27,7 +27,7 @@ export default function Main() {
 
         if (!autoScan) return;
 
-        const id = setInterval(fetchData, 3000);
+        const id = setInterval(fetchData, 60000);
 
         return () => clearInterval(id);
     }, [showAll, autoScan]);
