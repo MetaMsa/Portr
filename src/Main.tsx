@@ -10,23 +10,31 @@ export default function Main() {
     const [ports, setPorts] = useState<PortInfo[]>([]);
     const [loading, setLoading] = useState<boolean>(false);
     const [icons, setIcons] = useState<Record<string, string>>({});
-    const { showAll, showBrowser, showTerminal, showExplorer, showKill } = useContext(AppContext)!;
+    const { showAll, showBrowser, showTerminal, showExplorer, showKill, autoScan } = useContext(AppContext)!;
 
     const fetchData = async () => {
         setLoading(true);
-        const list = await window.electronAPI.scanPorts(showAll);
-        setPorts(list);
+        try {
+            const list = await window.electronAPI.scanPorts(showAll);
+            setPorts(list);
+        } finally {
+            setLoading(false);
+        }
     };
 
     useEffect(() => {
         fetchData();
-    }, [showAll]);
+
+        if (!autoScan) return;
+
+        const id = setInterval(fetchData, 3000);
+
+        return () => clearInterval(id);
+    }, [showAll, autoScan]);
 
 
     const fetchIcons = async () => {
-        const iconPorts = ports.filter(p => p.processDirectory !== "Unknown" && !icons[p.id]);
-
-        if (iconPorts.length === 0) return;
+        const iconPorts = ports.filter(p => p.processDirectory !== "Unknown");
 
         const entries = await Promise.all(
             iconPorts.map(async (p) => {
@@ -38,7 +46,6 @@ export default function Main() {
         const map: Record<string, string> = Object.fromEntries(entries);
 
         setIcons(prev => ({ ...prev, ...map }));
-        setLoading(false);
     };
 
     useEffect(() => {
@@ -71,7 +78,7 @@ export default function Main() {
                         </Box>
                         <Box component="span" sx={{ display: 'block', overflow: 'hidden' }}>
                             <Typography noWrap>
-                                {formatToken(p.processName)} • {formatToken(p.projectDirectory)}
+                                {formatToken(p.processName.replace(".exe",""))} • {formatToken(p.projectDirectory)}
                             </Typography>
                         </Box>
                     </Box>

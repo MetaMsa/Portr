@@ -3,7 +3,7 @@ import { useContext, useEffect, useState } from "react";
 import { AppContext } from "../renderer";
 
 export default function Settings() {
-    const { showAll, setShowAll, showBrowser, setShowBrowser, showTerminal, setShowTerminal, showExplorer, setShowExplorer, showKill, setShowKill } = useContext(AppContext)!;
+    const { showAll, setShowAll, showBrowser, setShowBrowser, showTerminal, setShowTerminal, showExplorer, setShowExplorer, showKill, setShowKill, autoScan, setAutoScan } = useContext(AppContext)!;
     const [startup, setStartup] = useState<boolean>(false);
 
     useEffect(() => {
@@ -50,7 +50,7 @@ export default function Settings() {
                             onChange={(e) => setShowBrowser(e.target.checked)}
                         />
                     }
-                    label="Show browser button"
+                    label="Show browser"
                     labelPlacement="bottom"
                 />
                 <FormControlLabel
@@ -60,7 +60,7 @@ export default function Settings() {
                             onChange={(e) => setShowTerminal(e.target.checked)}
                         />
                     }
-                    label="Show terminal button"
+                    label="Show terminal"
                     labelPlacement="bottom"
                 />
                 <FormControlLabel
@@ -70,7 +70,7 @@ export default function Settings() {
                             onChange={(e) => setShowExplorer(e.target.checked)}
                         />
                     }
-                    label="Show explorer button"
+                    label="Show explorer"
                     labelPlacement="bottom"
                 />
                 <FormControlLabel
@@ -80,7 +80,17 @@ export default function Settings() {
                             onChange={(e) => setShowKill(e.target.checked)}
                         />
                     }
-                    label="Show kill button"
+                    label="Show kill"
+                    labelPlacement="bottom"
+                />
+                <FormControlLabel
+                    control={
+                        <Switch
+                            checked={autoScan}
+                            onChange={(e) => setAutoScan(e.target.checked)}
+                        />
+                    }
+                    label="Open auto-scan (Every 5 seconds)"
                     labelPlacement="bottom"
                 />
             </FormGroup>

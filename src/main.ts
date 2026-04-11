@@ -111,7 +111,7 @@ ipcMain.handle('open-terminal', (_event, targetPath: string) => {
   exec(`start cmd.exe /K cd ${formattedPath}`);
 });
 
-ipcMain.handle('kill-process', (_event, pid: number) =>{
+ipcMain.handle('kill-process', (_event, pid: number) => {
   killProcess(pid);
 });
 
@@ -123,11 +123,11 @@ ipcMain.handle('set-store', (_event, key: string, value: boolean) => {
   store.set(key, value);
 });
 
-ipcMain.handle('get-start-up', () =>{
+ipcMain.handle('get-start-up', () => {
   return app.getLoginItemSettings().openAtLogin;
 });
 
-ipcMain.handle('set-start-up', (_event, value: boolean) =>{
+ipcMain.handle('set-start-up', (_event, value: boolean) => {
   app.setLoginItemSettings({
     openAtLogin: value,
   });

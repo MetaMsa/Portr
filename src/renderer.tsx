@@ -31,6 +31,8 @@ type AppContextType = {
     setShowExplorer: React.Dispatch<React.SetStateAction<boolean>>;
     showKill: boolean;
     setShowKill: React.Dispatch<React.SetStateAction<boolean>>;
+    autoScan: boolean;
+    setAutoScan: React.Dispatch<React.SetStateAction<boolean>>;
 };
 
 export const AppContext = createContext<AppContextType | null>(null);
@@ -41,6 +43,7 @@ function RoutesComponent() {
     const [showTerminal, setShowTerminal] = useStorage('showTerminal', true);
     const [showExplorer, setShowExplorer] = useStorage('showExplorer', true);
     const [showKill, setShowKill] = useStorage('showKill', true);
+    const [autoScan, setAutoScan] = useStorage('autoScan', false);
 
     const navigate = useNavigate();
     const location = useLocation();
@@ -48,7 +51,7 @@ function RoutesComponent() {
     const targetPath = location.pathname === "/" ? "/settings" : "/";
 
     return (
-        <AppContext.Provider value={{ showAll, setShowAll, showBrowser, setShowBrowser, showTerminal, setShowTerminal, showExplorer, setShowExplorer, showKill, setShowKill }}>
+        <AppContext.Provider value={{ showAll, setShowAll, showBrowser, setShowBrowser, showTerminal, setShowTerminal, showExplorer, setShowExplorer, showKill, setShowKill, autoScan, setAutoScan }}>
             <Box component="div" sx={{ display: 'flex', justifyContent: 'space-between', borderBottom: 1, position: 'fixed', top: 0, width: '100%', backgroundColor: 'background.paper', zIndex: 1 }}>
                 <IconButton onClick={() => navigate(targetPath)}>{targetPath === "/settings" ? (<SettingsIcon />) : (<KeyboardReturnIcon />)}</IconButton>
                 <Typography textAlign={'center'} fontWeight={'fontWeightBold'} marginY={'auto'}>{location.pathname === "/" ? ("Active Ports") : ("Settings")}</Typography>
