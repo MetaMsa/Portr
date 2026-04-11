@@ -5,7 +5,7 @@ import { contextBridge, ipcRenderer } from 'electron';
 
 contextBridge.exposeInMainWorld('electronAPI', {
     hideWindow: () => ipcRenderer.send('hide-window'),
-    openSettings: () => ipcRenderer.send('open-settings'),
+    exportAsJson: () => ipcRenderer.send('export-as-json'),
     scanPorts: (isShowAll: boolean) => ipcRenderer.invoke('scan-ports', isShowAll),
     getIcon: (id: string) => ipcRenderer.invoke('get-icon', id),
     openLink: (url: string) => ipcRenderer.invoke('open-link', url),

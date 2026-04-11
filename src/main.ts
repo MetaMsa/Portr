@@ -1,10 +1,11 @@
-import { app, BrowserWindow, Menu, Tray, screen, nativeImage, Notification, ipcMain, shell } from 'electron';
+import { app, BrowserWindow, Menu, Tray, screen, nativeImage, Notification, ipcMain, shell, dialog } from 'electron';
 import path from 'node:path';
 import started from 'electron-squirrel-startup';
 import { scanPorts, killProcess } from './scripts/scanner';
 import { getIconAsBase64 } from './scripts/extractIcon';
 import { exec } from 'node:child_process';
 import Store from "electron-store";
+import fs from 'fs';
 
 const store = new Store() as any;
 
@@ -77,10 +78,11 @@ function updateTrayTooltip() {
   tray.setToolTip(`Portr ${Object.keys(icons).length} process`);
 }
 
+let ports: PortInfo[];
 let icons: Record<string, string> = {};
 
 ipcMain.handle('scan-ports', async (_event, isShowAll: boolean) => {
-  const ports = await scanPorts(isShowAll);
+  ports = await scanPorts(isShowAll);
 
   icons = Object.fromEntries(
     ports.map(p => [String(p.id), p.processDirectory])
@@ -131,6 +133,30 @@ ipcMain.handle('set-start-up', (_event, value: boolean) => {
   app.setLoginItemSettings({
     openAtLogin: value,
   });
+});
+
+let isDialogOpen = false;
+
+ipcMain.on('export-as-json', async () => {
+  if (isDialogOpen) return;
+
+  isDialogOpen = true;
+
+  let result;
+
+  try {
+    result = await dialog.showSaveDialog({
+      title: 'Export As Json',
+      defaultPath: 'ports.json',
+      filters: [{ name: 'JSON Files', extensions: ['json'] }]
+    });
+  } finally {
+    isDialogOpen = false;
+  }
+
+  if (!result || result.canceled || !result.filePath) return;
+
+  fs.writeFileSync(result.filePath, JSON.stringify(ports, null, 2));
 });
 
 app.setAppUserModelId('com.portr.app');

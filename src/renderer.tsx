@@ -7,6 +7,7 @@ import CloseFullscreenIcon from '@mui/icons-material/CloseFullscreen';
 import ReplayIcon from '@mui/icons-material/Replay';
 import SettingsIcon from '@mui/icons-material/Settings';
 import KeyboardReturnIcon from '@mui/icons-material/KeyboardReturn';
+import OutputIcon from '@mui/icons-material/Output';
 import { Box, IconButton, Link } from '@mui/material';
 import Typography from '@mui/material/Typography';
 import useStorage from './hooks/useStorage.js';
@@ -77,6 +78,7 @@ function RoutesComponent() {
                 >
                     Mehmet Serhat ASLAN (@metamsa)
                 </Link>
+                <IconButton onClick={() => window.electronAPI.exportAsJson()} disabled={location.pathname !== "/"}><OutputIcon /></IconButton>
                 <IconButton onClick={() => window.location.reload()} disabled={location.pathname !== "/"}><ReplayIcon /></IconButton>
             </Box>
         </AppContext.Provider>

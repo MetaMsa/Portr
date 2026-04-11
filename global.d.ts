@@ -5,7 +5,7 @@ interface Window {
     getStore: (key: string, defaultValue: boolean) => Promise<boolean>;
     getStartUp: () => boolean;
     hideWindow: () => void;
-    openSettings: () => void;
+    exportAsJson: () => void;
     openLink: (url: string) => void;
     openExplorer: (path: string) => void;
     openTerminal: (path: string) => void;
