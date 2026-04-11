@@ -12,7 +12,7 @@
 * **📂 Dizin Bilgisi:** Sadece süreç (PID) bilgisini değil, çalışan uygulamanın hangi dosya dizininde olduğunu gösterir.
 * **🎯 Tek Tıkla Kill:** Çakışan veya açık kalan portları `taskkill` komutlarıyla uğraşmadan anında sonlandırır.
 * **📥 Minimalist Tasarım:** Sistem tepsisinde (System Tray) konumlanarak ekran kalabalığını önler ve hızlı erişim sağlar.
-* **🎨 Modern Stack:** Electron, React ve Tailwind CSS ile geliştirilmiş performanslı arayüz.
+* **🎨 Modern Stack:** Electron, Vite, React ve Material Ui ile geliştirilmiş performanslı arayüz.
 
 ## 🚀 Kurulum
 
@@ -20,7 +20,7 @@
 Projeyi yerelinizde çalıştırmak için aşağıdaki adımları izleyin:
 
 ```bash
-git clone [https://github.com/MetaMsa/Portr.git](https://github.com/MetaMsa/Portr.git)
+git clone https://github.com/MetaMsa/Portr.git
 
 cd Portr
 
