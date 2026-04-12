@@ -8,26 +8,38 @@
 
 # 🚀 Portr
 
-**Portr**, Windows işletim sistemi üzerinde yerel geliştirme (local development) süreçlerini yönetmeyi kolaylaştıran, sistem tepsisinde (system tray) çalışan modern bir port ve süreç yönetim aracıdır.
+**Portr** is a modern port and process management tool designed for the
+Windows operating system, making local development workflows easier by
+running in the system tray.
 
-Özellikle Next.js, Docker veya Node.js servisleri ile çalışan geliştiricilerin sıkça karşılaştığı "Port already in use" (Port zaten kullanımda) hatasını terminal karmaşasına girmeden çözmek için tasarlanmıştır.
+It is specifically built to solve the common "Port already in use" issue
+faced by developers working with Next.js, Docker, or Node.js
+services---without the hassle of dealing with terminal commands.
 
----
+------------------------------------------------------------------------
 
-## 🛠 Öne Çıkan Özellikler
+## 🛠 Key Features
 
-* **⚡ Hızlı Port Analizi:** Aktif kullanılan tüm portları ve bu portları kullanan servisleri anlık olarak listeler.
-* **📂 Dizin Bilgisi:** Sadece süreç (PID) bilgisini değil, çalışan uygulamanın hangi dosya dizininde olduğunu gösterir.
-* **🎯 Tek Tıkla Kill:** Çakışan veya açık kalan portları `taskkill` komutlarıyla uğraşmadan anında sonlandırır.
-* **📥 Minimalist Tasarım:** Sistem tepsisinde (System Tray) konumlanarak ekran kalabalığını önler ve hızlı erişim sağlar.
-* **🎨 Modern Stack:** Electron, Vite, React ve Material Ui ile geliştirilmiş performanslı arayüz.
+-   **⚡ Fast Port Scanning:** Instantly lists all active ports and the
+    services using them.
+-   **📂 Directory Insight:** Displays not only the process (PID) but
+    also the file directory where the application is running.
+-   **🎯 One-Click Kill:** Terminates conflicting or hanging ports
+    instantly without dealing with `taskkill` commands.
+-   **📥 Minimalist Design:** Runs in the system tray to reduce screen
+    clutter and provide quick access.
+-   **🎨 Modern Stack:** Built with Electron, Vite, React, and Material
+    UI for a performant and sleek interface.
 
-## 🚀 Kurulum
+------------------------------------------------------------------------
 
-### Geliştirici Modu
-Projeyi yerelinizde çalıştırmak için aşağıdaki adımları izleyin:
+## 🚀 Installation
 
-```bash
+### Development Mode
+
+Follow these steps to run the project locally:
+
+``` bash
 git clone https://github.com/MetaMsa/Portr.git
 
 cd Portr
@@ -37,20 +49,27 @@ npm install
 npm start
 ```
 
-### Derleme (Build)
+### Build
 
-```bash
+``` bash
 npm run make
 ```
 
-## 💻 Teknoloji Yığını
+------------------------------------------------------------------------
 
-Electron ⚛️ + Vite ⚡ + React ⚛️ + Material Ui
+## 💻 Tech Stack
 
-## 🤝 Katkıda Bulunma
+Electron ⚛️ + Vite ⚡ + React ⚛️ + Material UI
 
-Her türlü katkıya açığız. Hataları bildirmek veya yeni özellik önerileri için pull request gönderebilirsiniz.
+------------------------------------------------------------------------
 
-## 📜 Lisans
+## 🤝 Contributing
 
-Bu proje MIT lisansı ile lisanslanmıştır.
+Contributions are welcome. Feel free to open issues or submit pull
+requests for bug reports or feature suggestions.
+
+------------------------------------------------------------------------
+
+## 📜 License
+
+This project is licensed under the MIT License.
